@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>بيع منتج - سوقي</title>
+
+    <link rel="stylesheet" href="sell.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>🛒 بيع منتج</h1>
+            <p>أضف منتجك وابدأ البيع على سوقي</p>
+        </header>
+
+        <form id="productForm">
+
+            <!-- اسم المنتج -->
+            <div class="form-group">
+                <label for="productName">اسم المنتج</label>
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="مثال: هاتف Samsung Galaxy"
+                    required
+                >
+            </div>
+
+            
+            html
+<!-- السعر والعملة -->
+<div class="form-group">
+    <label>السعر والعملة</label>
+
+    <div class="price-container">
+
+        <input
+            type="number"
+            id="price"
+            placeholder="اكتب السعر"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <select id="currency" required>
+            <option value="">العملة</option>
+            <option value="EGP">🇪🇬 جنيه مصري</option>
+            <option value="SAR">🇸🇦 ريال سعودي</option>
+            <option value="USD">🇺🇸 دولار أمريكي</option>
+            <option value="KWD">KW دينار كويتي</option>
+            <option value="AED">AE الدرهم الامراتي</option>
+            <option value="EUR">EU اليورو الاوروبي</option>
+
+
+        </select>
+
+    </div>
+</div>
+```
+
+
+            <!-- القسم -->
+            <div class="form-group">
+                <label for="category">القسم</label>
+
+                <select id="category" required>
+                    <option value="">اختر القسم</option>
+                    <option value="electronics">إلكترونيات</option>
+                    <option value="phones">هواتف</option>
+                    <option value="computers">كمبيوتر</option>
+                    <option value="cars">سيارات</option>
+                    <option value="clothes">ملابس</option>
+                    <option value="games">ألعاب</option>
+                    <option value="home">منزل</option>
+                    <option value="other">أخرى</option>
+                </select>
+            </div>
+
+            <!-- وصف المنتج -->
+            <div class="form-group">
+                <label for="description">وصف المنتج</label>
+
+                <textarea
+                    id="description"
+                    rows="6"
+                    placeholder="اكتب وصفًا كاملًا للمنتج وحالته ومميزاته..."
+                    required
+                ></textarea>
+            </div>
+
+            <!-- الصور والفيديو -->
+            <div class="form-group">
+
+                <label>صور أو فيديو المنتج</label>
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">📷</div>
+
+                    <p>ارفع صور أو فيديو للمنتج</p>
+
+                    <span>
+                        يمكنك اختيار أكثر من صورة أو فيديو
+                    </span>
+
+                    <input
+                        type="file"
+                        id="media"
+                        accept="image/*,video/*"
+                        multiple
+                    >
+
+                    <label for="media" class="upload-button">
+                        اختيار الملفات
+                    </label>
+
+                </div>
+
+                <!-- معاينة الملفات -->
+                <div id="preview"></div>
+
+            </div>
+
+            <!-- حالة المنتج -->
+            <div class="form-group">
+
+                <label for="condition">حالة المنتج</label>
+
+                <select id="condition" required>
+                    <option value="">اختر حالة المنتج</option>
+                    <option value="new">جديد</option>
+                    <option value="used">مستعمل</option>
+                    <option value="like-new">مستعمل بحالة ممتازة</option>
+                </select>
+
+            </div>
+
+            <!-- مكان المنتج -->
+            <div class="form-group">
+
+                <label for="location">مكان المنتج</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="مثال: القاهرة"
+                    required
+                >
+
+            </div>
+
+            <!-- زر النشر -->
+            <button type="submit" class="submit-button">
+                🚀 نشر المنتج
+            </button>
+
+        </form>
+
+        <button class="back-button" onclick="goHome()">
+            ← العودة للرئيسية
+        </button>
+
+    </div>
+
+    <script src="sell.js"></script>
+
+</body>
+</html>
+

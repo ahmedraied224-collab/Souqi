@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إنشاء حساب - سوقي</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f8ef, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 38px;
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 25px;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            background: #fafafa;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #27ae60;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .image-preview {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: none;
+            margin: 10px auto;
+            border: 3px solid #27ae60;
+        }
+
+        .create-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #27ae60;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .create-btn:hover {
+            background: #219150;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+
+        .login-link a {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .error {
+            color: #e74c3c;
+        }
+
+        .success {
+            color: #27ae60;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <div class="logo">سوقي</div>
+
+        <h1 class="title">إنشاء حساب جديد</h1>
+
+        <p class="subtitle">
+            أنشئ حسابك وابدأ التسوق على سوقي
+        </p>
+
+        <div id="message" class="message"></div>
+
+        <form id="registerForm">
+
+            <!-- اسم المستخدم -->
+            <div class="input-group">
+                <label for="username">اسم المستخدم</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="اكتب اسم المستخدم"
+                    required
+                    minlength="3"
+                >
+            </div>
+
+            <!-- كلمة المرور -->
+            <div class="input-group">
+                <label for="password">كلمة المرور</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="اكتب كلمة المرور"
+                    required
+                    minlength="6"
+                >
+            </div>
+
+            <!-- الدولة -->
+            <div class="input-group">
+                <label for="country">الدولة</label>
+
+                <select id="country" required>
+
+                    <option value="">اختر الدولة</option>
+
+                    <option value="مصر">🇪🇬 مصر</option>
+                    <option value="السعودية">🇸🇦 السعودية</option>
+                    <option value="الإمارات">🇦🇪 الإمارات</option>
+                    <option value="الكويت">🇰🇼 الكويت</option>
+                    <option value="قطر">🇶🇦 قطر</option>
+                    <option value="البحرين">🇧🇭 البحرين</option>
+                    <option value="عمان">🇴🇲 عمان</option>
+                    <option value="الأردن">🇯🇴 الأردن</option>
+                    <option value="العراق">🇮🇶 العراق</option>
+                    <option value="المغرب">🇲🇦 المغرب</option>
+                    <option value="الجزائر">🇩🇿 الجزائر</option>
+                    <option value="تونس">🇹🇳 تونس</option>
+                    <option value="ليبيا">🇱🇾 ليبيا</option>
+                    <option value="السودان">🇸🇩 السودان</option>
+                    <option value="فلسطين">🇵🇸 فلسطين</option>
+                    <option value="لبنان">🇱🇧 لبنان</option>
+
+                </select>
+            </div>
+
+            <!-- الصورة -->
+            <div class="input-group">
+
+                <label for="profileImage">
+                    الصورة الشخصية
+                    <span style="color:#999;">(اختياري)</span>
+                </label>
+
+                <input
+                    type="file"
+                    id="profileImage"
+                    accept="image/*"
+                >
+
+                <img
+                    id="imagePreview"
+                    class="image-preview"
+                    alt="الصورة الشخصية"
+                >
+
+            </div>
+
+            <!-- زر إنشاء الحساب -->
+            <button type="submit" class="create-btn">
+                إنشاء الحساب
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            لديك حساب بالفعل؟
+            <a href="login.html">تسجيل الدخول</a>
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const form = document.getElementById("registerForm");
+        const imageInput = document.getElementById("profileImage");
+        const imagePreview = document.getElementById("imagePreview");
+        const message = document.getElementById("message");
+
+
+        // معاينة الصورة
+        imageInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (file) {
+
+                const reader = new FileReader();
+
+                reader.onload = function (event) {
+
+                    imagePreview.src = event.target.result;
+                    imagePreview.style.display = "block";
+
+                };
+
+                reader.readAsDataURL(file);
+
+            } else {
+
+                imagePreview.style.display = "none";
+
+            }
+
+        });
+
+
+        // إنشاء الحساب
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const username =
+                document.getElementById("username").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const country =
+                document.getElementById("country").value;
+
+            const imageFile =
+                imageInput.files[0];
+
+
+            // التأكد من اسم المستخدم
+            if (username.length < 3) {
+
+                showMessage(
+                    "اسم المستخدم يجب أن يكون 3 أحرف على الأقل",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // التأكد من كلمة المرور
+            if (password.length < 6) {
+
+                showMessage(
+                    "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // التأكد من الدولة
+            if (country === "") {
+
+                showMessage(
+                    "من فضلك اختر الدولة",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // حفظ الحساب
+            if (imageFile) {
+
+                const reader = new FileReader();
+
+                reader.onload = function (event) {
+
+                    saveAccount(
+                        username,
+                        password,
+                        country,
+                        event.target.result
+                    );
+
+                };
+
+                reader.readAsDataURL(imageFile);
+
+            } else {
+
+                saveAccount(
+                    username,
+                    password,
+                    country,
+                    ""
+                );
+
+            }
+
+        });
+
+
+        // حفظ بيانات الحساب
+        function saveAccount(username, password, country, image) {
+
+            const user = {
+
+                username: username,
+
+                password: password,
+
+                country: country,
+
+                image: image
+
+            };
+
+
+            localStorage.setItem(
+                "sou2yUser",
+                JSON.stringify(user)
+            );
+
+
+            // تسجيل الدخول تلقائيًا
+            localStorage.setItem(
+                "isLoggedIn",
+                "true"
+            );
+
+
+            showMessage(
+                "تم إنشاء الحساب بنجاح! جاري الانتقال...",
+                "success"
+            );
+
+
+            // الانتقال إلى الصفحة الرئيسية
+            setTimeout(function () {
+
+                window.location.href = "home.html";
+
+            }, 1200);
+
+        }
+
+
+        // إظهار الرسائل
+        function showMessage(text, type) {
+
+            message.textContent = text;
+
+            message.className = "message " + type;
+
+            message.style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+</html>

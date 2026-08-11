@@ -1,0 +1,33 @@
+
+.register-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.register-btn:hover {
+    background: #0056b3;
+}
+body{
+    background-image: url(img/الخلفيه.png);
+}
+.support-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.support-btn:hover {
+    background: #0056b3;
+}
+   

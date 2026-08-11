@@ -1,0 +1,40 @@
+h1{
+    color: rgb(27, 236, 166);
+    
+}
+body{
+    background-image: url(img/الخلفيه\ الجديده.png);
+
+}
+.sell-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.profile-btn:hover {
+    background: #0056b3;
+}
+.profile-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.profile-btn:hover {
+    background: #0056b3;
+}
+
+p{
+   color: rgb(255, 153, 0);
+}
